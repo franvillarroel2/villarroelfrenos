@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Villarroel Frenos | Taller de frenos en Tunuyán, Mendoza</title>
+<meta name="description" content="Taller de frenos en Tunuyán, Mendoza. Más de 25 años reparando frenos, rectificando discos y campanas y reparando servos.">
+<meta name="theme-color" content="#F5F2EB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23DE5A33'/%3E%3Cpath d='M50,50 L58.3,2.7 A48,48 0 0,1 96.4,37.6 Z' fill='%231D1B18'/%3E%3Ccircle cx='50' cy='50' r='26' fill='%23F5F2EB'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutomotiveBusiness","name":"Villarroel Frenos","telephone":"+542622404244","address":{"@type":"PostalAddress","streetAddress":"9 de Julio 215","addressLocality":"Tunuyán","addressRegion":"Mendoza","addressCountry":"AR"}}</script>
+<style>
+:root{--bg:#F5F2EB;--ink:#1D1B18;--mut:#6E685F;--line:#DDD6C9;--sand:#ECE5D8;--ac:#DE5A33;--m:min(92vw,1240px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.55 'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}.w{width:var(--m);margin:0 auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hd{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;padding:20px max(4vw,20px);pointer-events:none}
+.hd>*{pointer-events:auto}
+.hd{color:#fff;transition:background .25s,color .25s}.hd.sc,.hd.open{color:var(--ink)}.hd.sc{background:rgba(245,242,235,.93);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-block:12px}
+.wm{color:inherit;display:flex;align-items:center;gap:12px;text-decoration:none;line-height:.92;font-size:1.7rem;letter-spacing:-.03em}
+.wm svg{width:44px;height:44px}.wm span{font-weight:300;display:block}.wm b{font-weight:800;display:block}
+.hr{display:flex;gap:10px}
+.pill,.btn{display:inline-block;padding:13px 24px;border-radius:14px;font-weight:700;text-decoration:none;border:2px solid var(--ink);line-height:1.1;transition:background .2s,color .2s;font-family:inherit;font-size:1rem;cursor:pointer}
+.pill,.btn.f{background:var(--ac);border-color:var(--ac);color:#fff}
+.pill:hover,.btn.f:hover{background:var(--ink);border-color:var(--ink)}
+.btn.o{background:none}.btn.o:hover{background:var(--ink);color:var(--bg)}
+.mn{width:52px;height:50px;border-radius:14px;border:2px solid currentColor;background:rgba(255,255,255,.14);color:inherit;cursor:pointer;display:grid;place-content:center;gap:7px}
+.mn i{display:block;width:24px;height:2.5px;background:currentColor;transition:.2s}.mn i+i{width:15px;margin-left:auto}
+.ov{position:fixed;inset:0;z-index:15;background:var(--sand);display:grid;place-content:center;gap:6px;opacity:0;visibility:hidden;transition:.25s}
+.ov.on{opacity:1;visibility:visible}
+.ov a{font-size:clamp(2.4rem,8vw,5rem);font-weight:800;letter-spacing:-.045em;text-decoration:none;line-height:1.05}.ov a:hover{color:var(--ac)}
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#6f6a63;cursor:crosshair;touch-action:pan-y}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%;display:block;-webkit-user-drag:none;user-select:none}
+#rv{-webkit-mask-image:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,58%),#000 84%,transparent 100%);mask-image:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,58%),#000 84%,transparent 100%)}
+.hero::before,.hero::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:2}
+.hero::before{top:0;height:170px;background:linear-gradient(rgba(20,18,16,.5),transparent)}
+.hero::after{bottom:0;height:42%;background:linear-gradient(transparent,rgba(20,18,16,.62))}
+.hint{position:absolute;left:50%;bottom:22px;translate:-50% 0;z-index:3;font-size:.9rem;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5);white-space:nowrap}
+.card{position:absolute;left:max(4vw,20px);bottom:26px;z-index:3;width:150px;padding:12px;border:1px solid var(--ink);border-radius:12px;font-size:.72rem;font-weight:700;line-height:1.25;text-align:center;background:var(--bg)}
+.card svg{width:46px;height:46px;display:block;margin:2px auto 8px}
+.hero h1{position:absolute;z-index:3;right:max(4vw,20px);bottom:26px;max-width:12ch;text-align:right;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35);font-size:clamp(1.5rem,3vw,2.7rem);line-height:.95;letter-spacing:-.04em;font-weight:800}
+#servicios{position:relative;overflow:hidden}.w{position:relative}
+#topo{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(29,27,24,.07);stroke-width:1.4}
+section{padding:clamp(60px,9vw,120px) 0}
+h2{font-size:clamp(2.3rem,5.6vw,4.8rem);line-height:.96;letter-spacing:-.045em;font-weight:800}
+.lead{font-size:clamp(1.5rem,3.4vw,2.8rem);line-height:1.1;letter-spacing:-.03em;font-weight:600;max-width:24ch;margin-bottom:56px}
+.svc{--a:var(--ac);display:grid;grid-template-columns:80px 1.2fr 1fr;gap:28px;align-items:center;padding:30px 16px;border-top:1.5px solid var(--ink);transition:background .25s}
+.svc:last-child{border-bottom:1.5px solid var(--ink)}
+.svc svg{width:64px;height:64px}
+.svc h3{font-size:clamp(1.6rem,3.4vw,2.9rem);line-height:1;letter-spacing:-.035em;font-weight:800}
+.svc p{color:var(--mut)}
+@media(hover:hover){.svc:hover{background:var(--sand)}}
+#trabajos,#consulta{background:var(--sand)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:600 .95rem inherit;font-family:inherit;padding:9px 17px;border-radius:99px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--bg);display:flex;align-items:flex-end}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{background:repeating-radial-gradient(circle at 50% 44%,transparent 0 22px,rgba(29,27,24,.09) 22px 24px),var(--bg)}
+.ph::before{content:"";position:absolute;left:50%;top:44%;width:18%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--ac)}
+.tile figcaption{position:relative;width:100%;padding:44px 16px 16px;font-weight:800;line-height:1.15;background:linear-gradient(transparent,rgba(245,242,235,.96) 55%)}
+.tile small{display:block;margin-top:4px;font-weight:500;color:var(--mut)}
+#senales .w{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+#senales ul{list-style:none;padding:0}
+#senales li{padding:18px 0;border-top:1.5px solid var(--ink);font-size:clamp(1.2rem,2.2vw,1.55rem);font-weight:600;line-height:1.2}
+#senales li:last-child{border-bottom:1.5px solid var(--ink)}
+#consulta .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.tel{display:block;margin:28px 0 6px;font-size:clamp(2rem,4.6vw,3.6rem);font-weight:800;letter-spacing:-.045em;text-decoration:none;line-height:1}
+.tel:hover{color:var(--ac)}.addr{font-weight:600;margin-bottom:24px}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+input,textarea{font:400 1.05rem inherit;font-family:inherit;padding:14px 16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);width:100%}
+input:focus,textarea:focus{outline:3px solid var(--ac);outline-offset:1px}
+.hp{position:absolute;left:-9999px}
+#st{font-weight:600;min-height:1.6em}
+#st a{color:var(--ac)}
+#donde{padding-bottom:0}
+#map{height:clamp(340px,52vw,520px);margin-top:34px;background:var(--sand);position:relative;z-index:0}
+.pin{cursor:pointer}.pin svg{display:block;width:44px;height:44px;filter:drop-shadow(0 6px 8px rgba(29,27,24,.35))}
+#map .nm{height:100%;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;font-weight:600}
+footer{padding:24px 0;font-size:.9rem;font-weight:500;border-top:1.5px solid var(--ink)}
+footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){
+ .svc{grid-template-columns:56px 1fr;gap:14px}.svc p{grid-column:1/-1}.svc svg{width:50px;height:50px}
+ .grid{grid-template-columns:1fr 1fr}#senales .w,#consulta .w{grid-template-columns:1fr}
+ .card{display:none}.hero h1{left:max(4vw,20px);right:auto;text-align:left;bottom:54px}.hint{bottom:18px}.pill{padding:12px 16px}
+}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.wm{font-size:1.35rem}.wm svg{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#DE5A33"/><path d="M50,50 L58.3,2.7 A48,48 0 0,1 96.4,37.6 Z" fill="#1D1B18"/><circle cx="50" cy="50" r="26" fill="#F5F2EB" stroke="#1D1B18" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="none" stroke="#1D1B18" stroke-width="4"/></symbol></svg>
+
+<header class="hd">
+ <a class="wm" href="#" aria-label="Villarroel Frenos, inicio"><svg><use href="#mk"/></svg><div><span>VILLARROEL</span><b>FRENOS</b></div></a>
+ <div class="hr"><a class="pill" href="#consulta">Consultar</a><button class="mn" id="mn" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button></div>
+</header>
+<nav class="ov" id="ov" aria-label="Menú"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#consulta">Consulta</a><a href="#donde">Dónde estamos</a></nav>
+
+<main>
+<div class="hero" id="hero">
+ <img src="fotos/rueda.jpg" alt="Rueda delantera de un auto deportivo" fetchpriority="high">
+ <img id="rv" src="fotos/disco.jpg" alt="El mismo auto sin rueda, con el disco de freno a la vista">
+ <span class="hint" id="hint"></span>
+ <aside class="card"><svg><use href="#mk"/></svg>TUNUYÁN, MENDOZA<br>MÁS DE 25 AÑOS</aside>
+ <h1>Frenar es lo importante.</h1>
+</div>
+
+<section id="servicios">
+ <svg id="topo" viewBox="-900 -700 1800 1400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+ <div class="w">
+  <p class="lead">Taller de frenos en Tunuyán, Mendoza. Más de 25 años de experiencia.</p>
+  <article class="svc">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--a)"/><path d="M50,50 L58.3,4 A46,46 0 0,1 94,36Z" fill="var(--ink)"/><circle cx="50" cy="50" r="25" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="none" stroke="var(--ink)" stroke-width="4"/></svg>
+   <h3>Reparación de frenos en general</h3><p>Pedal, ruidos, vibraciones: revisamos el sistema completo y lo reparamos.</p>
+  </article>
+  <article class="svc">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--ink)" stroke-width="7"/><circle cx="50" cy="50" r="28" fill="none" stroke="var(--a)" stroke-width="13" stroke-dasharray="70 17.9" transform="rotate(-80 50 50)"/><circle cx="50" cy="50" r="10" fill="var(--ink)"/></svg>
+   <h3>Rectificación de discos y campanas de freno</h3><p>Le devolvemos a la superficie un acabado parejo. Si ya está por debajo del espesor mínimo, se reemplaza.</p>
+  </article>
+  <article class="svc">
+   <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="12" width="40" height="76" rx="20" fill="var(--a)"/><path d="M44 14v72" stroke="var(--bg)" stroke-width="4"/><rect x="6" y="47" width="20" height="6" fill="var(--ink)"/><circle cx="6" cy="50" r="5" fill="var(--ink)"/><rect x="62" y="38" width="32" height="24" rx="3" fill="var(--ink)"/><rect x="72" y="22" width="13" height="17" fill="var(--a)"/></svg>
+   <h3>Reparación de servos</h3><p>El servo multiplica la fuerza de tu pie sobre el pedal. Si el pedal está duro, lo revisamos.</p>
+  </article>
+ </div>
+</section>
+
+<section id="trabajos">
+ <div class="w">
+  <div class="top"><h2>Trabajos</h2>
+   <div class="chips" id="chips"><button aria-pressed="true" data-f="todo">Todos</button><button aria-pressed="false" data-f="frenos">Frenos</button><button aria-pressed="false" data-f="discos">Discos y campanas</button><button aria-pressed="false" data-f="servos">Servos</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section id="senales">
+ <div class="w">
+  <h2>Si te pasa algo de esto, traelo.</h2>
+  <ul><li>Chillidos o ruidos metálicos al frenar</li><li>Pedal blando, duro o que baja demasiado</li><li>Vibración en el volante o en el pedal</li><li>El auto se desvía al frenar</li><li>Tarda más en detenerse</li></ul>
+ </div>
+</section>
+
+<section id="consulta">
+ <div class="w">
+  <div>
+   <h2>Dejanos tu consulta.</h2>
+   <a class="tel" href="tel:+542622404244">2622 404244</a>
+   <p class="addr">9 de Julio 215, Tunuyán, Mendoza</p>
+   <a class="btn o" href="https://wa.me/5492622404244?text=Hola%2C%20quiero%20consultar%20por%20frenos" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+  </div>
+  <form id="f" novalidate>
+   <label>Nombre y apellido<input name="nombre" required autocomplete="name"></label>
+   <label>Email<input name="email" type="email" required autocomplete="email"></label>
+   <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel" inputmode="tel"></label>
+   <label>Consulta<textarea name="mensaje" rows="5" required></textarea></label>
+   <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn f" id="send" type="submit">Enviar consulta</button>
+   <p id="st" role="status"></p>
+  </form>
+ </div>
+</section>
+
+<section id="donde">
+ <div class="w"><h2>Dónde estamos.</h2><p class="addr" style="margin-top:14px">9 de Julio 215, Tunuyán, Mendoza</p></div>
+ <div id="map" role="region" aria-label="Mapa con la ubicación del taller"></div>
+</section>
+</main>
+
+<footer><div class="w"><span>Villarroel Frenos</span><span>Taller de frenos en Tunuyán, Mendoza</span></div></footer>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const $=s=>document.querySelector(s),SB={u:'https://izscbonwudtijodnwrcv.supabase.co',k:'sb_publishable_GjHzooqkCp55mIRGuytkmw_ewERtoGB'};
+/* Menú */
+const mn=$('#mn'),ov=$('#ov');
+function tg(o){ov.classList.toggle('on',o);$('.hd').classList.toggle('open',o);mn.setAttribute('aria-expanded',o)}
+addEventListener('scroll',()=>$('.hd').classList.toggle('sc',scrollY>innerHeight-90),{passive:true});
+mn.onclick=()=>tg(!ov.classList.contains('on'));ov.onclick=e=>{if(e.target.tagName==='A')tg(false)};
+/* Curvas de nivel de fondo */
+let s='';for(let k=0;k<16;k++){let p='';const R=70+k*58;for(let i=0;i<=72;i++){const a=i/72*Math.PI*2,r=R*(1+.16*Math.sin(3*a+k*.6)+.08*Math.sin(5*a+k*1.3));p+=(i?'L':'M')+(r*Math.cos(a)).toFixed(0)+' '+(r*Math.sin(a)).toFixed(0)}s+=`<path d="${p}Z"/>`}
+$('#topo').innerHTML=s;
+/* Portada: al pasar sobre la rueda se ve el disco sin rueda */
+const hero=$('#hero'),rv=$('#rv'),hint=$('#hint'),touch=matchMedia('(hover:none)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+hint.textContent=touch?'Tocá y arrastrá sobre la rueda':'Pasá el puntero sobre la rueda';
+let x=0,y=0,tx=0,ty=0,r=0,tr=0,user=false,ini=false;const t0=performance.now();
+function geo(){const w=hero.clientWidth,h=hero.clientHeight,s=Math.max(w/2576,h/1438);return{cx:(w-2576*s)*.52+1311*s,cy:(h-1438*s)*.5+903*s,R:490*s}}
+function pos(e){const b=hero.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;tr=geo().R*.74;user=true}
+hero.addEventListener('pointermove',pos);hero.addEventListener('pointerdown',pos);
+['pointerleave','pointercancel','pointerup'].forEach(k=>hero.addEventListener(k,e=>{if(k!=='pointerup'||e.pointerType==='touch')tr=0}));
+function loop(n){
+ const G=geo(),t=(n-t0)/1000;
+ if(!ini){x=tx=G.cx;y=ty=G.cy;ini=true}
+ if(!user&&!calm){tr=t<.5?0:t<2.8?G.R*.74:0;tx=G.cx+G.R*.2*Math.sin(t*2.2);ty=G.cy+G.R*.15*Math.cos(t*1.8)}
+ x+=(tx-x)*.16;y+=(ty-y)*.16;r+=(tr-r)*.1;
+ rv.style.setProperty('--x',x.toFixed(1)+'px');rv.style.setProperty('--y',y.toFixed(1)+'px');rv.style.setProperty('--r',Math.max(0,r*(1+.03*Math.sin(t*2.6))).toFixed(1)+'px');
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+/* Trabajos. Para sumar uno con foto: {s:'discos',t:'Rectificación de discos',v:'Peugeot 208',img:'fotos/208.jpg'}  (s = frenos | discos | servos) */
+const T=[{s:'frenos',t:'Reparación de frenos en general'},{s:'discos',t:'Rectificación de discos'},{s:'servos',t:'Reparación de servos'},{s:'discos',t:'Rectificación de campanas'},{s:'frenos',t:'Reparación de frenos en general'},{s:'servos',t:'Reparación de servos'}];
+const g=$('#grid');
+function draw(f){g.innerHTML=T.filter(x=>f==='todo'||x.s===f).map(x=>`<figure class="tile${x.img?'':' ph'}">${x.img?`<img src="${x.img}" alt="${x.t}" loading="lazy">`:''}<figcaption>${x.t}<small>${x.v||(x.img?'':'Foto próximamente')}</small></figcaption></figure>`).join('')}
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)};
+draw('todo');
+/* Formulario: guarda en Supabase (tabla "consultas"); si falla, ofrece WhatsApp */
+const f=$('#f'),stx=$('#st');
+f.addEventListener('submit',async e=>{
+ e.preventDefault();stx.textContent='';
+ if(f.web.value)return;
+ if(!f.checkValidity()){f.reportValidity();return}
+ const d={nombre:f.nombre.value.trim(),email:f.email.value.trim(),telefono:f.telefono.value.trim(),mensaje:f.mensaje.value.trim()},b=$('#send');
+ b.disabled=true;b.textContent='Enviando…';
+ try{
+  const jobs=[
+   fetch('https://formsubmit.co/ajax/frenosvillarroel@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({Nombre:d.nombre,Email:d.email,Telefono:d.telefono,Consulta:d.mensaje,_subject:'Nueva consulta desde la web: '+d.nombre,_replyto:d.email,_captcha:'false',_template:'table'})}).then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw 0}),
+   fetch(SB.u+'/rest/v1/consultas',{method:'POST',headers:{apikey:SB.k,Authorization:'Bearer '+SB.k,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)}).then(r=>{if(!r.ok)throw 0})];
+  if((await Promise.allSettled(jobs)).every(x=>x.status==='rejected'))throw 0;
+  f.reset();stx.textContent='Recibimos tu consulta. Te vamos a responder por mail o por teléfono.';
+ }catch(_){
+  const m=encodeURIComponent(`Hola, soy ${d.nombre}. ${d.mensaje} (Tel: ${d.telefono}, mail: ${d.email})`);
+  stx.innerHTML=`No pudimos enviar el formulario. <a href="https://wa.me/5492622404244?text=${m}" target="_blank" rel="noopener">Mandanos la consulta por WhatsApp</a>.`;
+ }
+ b.disabled=false;b.textContent='Enviar consulta';
+});
+/* Mapa con los colores de la página (OpenFreeMap, sin clave de API) */
+const mp=$('#map');let ok=false;
+function nomap(){if(ok)return;mp.innerHTML='<div class="nm"><p>9 de Julio 215, Tunuyán, Mendoza</p><a class="btn f" href="https://www.google.com/maps/search/?api=1&query=9+de+Julio+215+Tunuyan+Mendoza" target="_blank" rel="noopener">Abrir en Google Maps</a></div>'}
+try{
+ if(!window.maplibregl)throw 0;
+ let c=[-69.0167,-33.5667]; /* centro de la ciudad de Tunuyán (lng,lat). Si querés fijar el punto exacto del taller, reemplazá estos dos números. */
+ const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:c,zoom:16,attributionControl:{compact:true}});
+ map.scrollZoom.disable();map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+ map.on('click',()=>map.scrollZoom.enable());
+ const el=document.createElement('div');el.className='pin';el.innerHTML='<svg><use href="#mk"/></svg>';
+ const mk=new maplibregl.Marker({element:el}).setLngLat(c).addTo(map);
+ map.on('load',()=>{ok=true;
+  map.getStyle().layers.forEach(l=>{try{
+   const id=l.id.toLowerCase();
+   if(l.type==='background')map.setPaintProperty(l.id,'background-color','#F5F2EB');
+   else if(l.type==='fill')map.setPaintProperty(l.id,'fill-color',/water/.test(id)?'#D8D0C0':/building/.test(id)?'#E4DCCD':'#EEE8DB');
+   else if(l.type==='line'){
+    if(/water/.test(id))map.setPaintProperty(l.id,'line-color','#D8D0C0');
+    else if(/casing/.test(id))map.setPaintProperty(l.id,'line-color','#DDD6C9');
+    else if(/rail|aeroway|boundary|admin|ferry/.test(id)){}
+    else map.setPaintProperty(l.id,'line-color',/motorway|trunk|primary/.test(id)?'#F2C4B2':'#FFFFFF');
+   }else if(l.type==='symbol'){map.setPaintProperty(l.id,'text-color','#4A453E');map.setPaintProperty(l.id,'text-halo-color','#F5F2EB')}
+  }catch(_){}})});
+ setTimeout(()=>{if(!ok)nomap()},9000);
+ /* Se busca solo dentro de la ciudad de Tunuyán (así no aparece Vistaflores) */
+ const BOX='-69.045,-33.548,-68.99,-33.585',q=s=>fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&bounded=1&viewbox='+BOX+'&q='+encodeURIComponent(s)).then(r=>r.json());
+ q('9 de Julio 215, Tunuyán').then(d=>d[0]?d:q('Calle 9 de Julio, Tunuyán')).then(d=>{if(d[0]){c=[+d[0].lon,+d[0].lat];map.jumpTo({center:c,zoom:17});mk.setLngLat(c)}}).catch(()=>{});
+}catch(_){nomap()}
+</script>
+</body>
+</html>
