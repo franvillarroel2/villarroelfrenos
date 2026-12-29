@@ -54,7 +54,27 @@ h2{font-size:clamp(2.3rem,5.6vw,4.8rem);line-height:.96;letter-spacing:-.045em;f
 .svc h3{font-size:clamp(1.6rem,3.4vw,2.9rem);line-height:1;letter-spacing:-.035em;font-weight:800}
 .svc p{color:var(--mut)}
 @media(hover:hover){.svc:hover{background:var(--sand)}}
-#trabajos,#consulta{background:var(--sand)}
+#repuestos,#consulta{background:var(--sand)}
+.lead2{font-size:1.2rem;font-weight:600;max-width:34ch;margin:18px 0 0}
+.cat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.pc{background:var(--bg);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.pc h3{font-size:1.5rem;line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.pc p{color:var(--mut);font-size:.98rem}
+.pc .btn{margin-top:auto;text-align:center;padding:11px 16px;font-size:.95rem}
+.pc.soon{background:none;border:1.5px dashed var(--ink)}
+.tag{align-self:flex-start;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--ac);color:#fff}
+.soon .tag{background:var(--ink)}
+#stk h3{font-size:1.6rem;letter-spacing:-.03em;font-weight:800}
+#stk .chips{margin:18px 0}
+#q{width:min(340px,100%);font:inherit;font-family:inherit;padding:12px 16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;padding:16px 4px;border-top:1.5px solid var(--ink)}
+.row:last-child{border-bottom:1.5px solid var(--ink)}
+.row b{display:block;font-size:1.15rem;letter-spacing:-.01em}.row span{color:var(--mut);font-size:.95rem}
+.row em{font-style:normal;font-weight:800}
+.row .btn{padding:9px 18px;font-size:.92rem}
+.none{padding:20px 0;font-weight:600}
+@media(max-width:980px){.cat{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cat{grid-template-columns:1fr}.row{grid-template-columns:1fr auto}.row em{grid-column:1}}
 .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{font:600 .95rem inherit;font-family:inherit;padding:9px 17px;border-radius:99px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
@@ -101,7 +121,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <a class="wm" href="#" aria-label="Villarroel Frenos, inicio"><svg><use href="#mk"/></svg><div><span>VILLARROEL</span><b>FRENOS</b></div></a>
  <div class="hr"><a class="pill" href="#consulta">Consultar</a><button class="mn" id="mn" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button></div>
 </header>
-<nav class="ov" id="ov" aria-label="Menú"><a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#consulta">Consulta</a><a href="#donde">Dónde estamos</a></nav>
+<nav class="ov" id="ov" aria-label="Menú"><a href="#servicios">Servicios</a><a href="#repuestos">Repuestos</a><a href="#trabajos">Trabajos</a><a href="#consulta">Consulta</a><a href="#donde">Dónde estamos</a></nav>
 
 <main>
 <div class="hero" id="hero">
@@ -128,6 +148,24 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="12" width="40" height="76" rx="20" fill="var(--a)"/><path d="M44 14v72" stroke="var(--bg)" stroke-width="4"/><rect x="6" y="47" width="20" height="6" fill="var(--ink)"/><circle cx="6" cy="50" r="5" fill="var(--ink)"/><rect x="62" y="38" width="32" height="24" rx="3" fill="var(--ink)"/><rect x="72" y="22" width="13" height="17" fill="var(--a)"/></svg>
    <h3>Reparación de servos</h3><p>El servo multiplica la fuerza de tu pie sobre el pedal. Si el pedal está duro, lo revisamos.</p>
   </article>
+ </div>
+</section>
+
+<section id="repuestos">
+ <div class="w">
+  <h2>Repuestos en stock</h2>
+  <p class="lead2">Escribinos con la marca, el modelo y el año de tu auto y te decimos si lo tenemos.</p>
+  <div class="cat">
+   <article class="pc"><span class="tag">En stock</span><h3>Pastillas de freno delanteras</h3><p>Para algunos modelos. Consultanos por el tuyo.</p><a class="btn f" href="#consulta" data-q="Hola, quiero consultar por pastillas de freno delanteras. Mi auto es: " target="_blank" rel="noopener">Consultar por mi auto</a></article>
+   <article class="pc"><span class="tag">En stock</span><h3>Pastillas de freno traseras</h3><p>Para algunos modelos. Consultanos por el tuyo.</p><a class="btn f" href="#consulta" data-q="Hola, quiero consultar por pastillas de freno traseras. Mi auto es: " target="_blank" rel="noopener">Consultar por mi auto</a></article>
+   <article class="pc"><span class="tag">En stock</span><h3>Cables de freno de mano</h3><p>Pocas unidades. Consultá disponibilidad.</p><a class="btn f" href="#consulta" data-q="Hola, quiero consultar por un cable de freno de mano. Mi auto es: " target="_blank" rel="noopener">Consultar por mi auto</a></article>
+   <article class="pc soon"><span class="tag">Próximamente</span><h3>Campanas, discos y más pastillas</h3><p>Se suman pronto a la lista.</p><a class="btn o" href="#consulta" data-q="Hola, quiero consultar por novedades de discos, campanas y pastillas de freno." target="_blank" rel="noopener">Preguntar por novedades</a></article>
+  </div>
+  <div id="stk" hidden>
+   <div class="top" style="margin-top:56px"><h3>Lista de productos</h3><input id="q" type="search" placeholder="Buscá por marca o modelo" aria-label="Buscar por marca o modelo"></div>
+   <div class="chips" id="pchips"></div>
+   <div id="rows"></div>
+  </div>
  </div>
 </section>
 
@@ -176,6 +214,7 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer><div class="w"><span>Villarroel Frenos</span><span>Taller de frenos en Tunuyán, Mendoza</span></div></footer>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="productos.js"></script>
 <script>
 const $=s=>document.querySelector(s),SB={u:'https://izscbonwudtijodnwrcv.supabase.co',k:'sb_publishable_GjHzooqkCp55mIRGuytkmw_ewERtoGB'};
 /* Menú */
@@ -202,8 +241,26 @@ function loop(n){
  rv.style.setProperty('--x',x.toFixed(1)+'px');rv.style.setProperty('--y',y.toFixed(1)+'px');rv.style.setProperty('--r',Math.max(0,r*(1+.03*Math.sin(t*2.6))).toFixed(1)+'px');
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+/* Repuestos: la lista se edita en productos.js */
+const PR=window.PRODUCTOS||[],CAT={delanteras:'Pastillas delanteras',traseras:'Pastillas traseras',cables:'Cables de freno de mano',campanas:'Campanas',discos:'Discos',otros:'Otros'};
+const wa=m=>'https://wa.me/5492622404244?text='+encodeURIComponent(m);
+document.querySelectorAll('[data-q]').forEach(a=>a.href=wa(a.dataset.q));
+if(PR.length){
+ $('#stk').hidden=false;let cf='todo';const box=$('#pchips'),rows=$('#rows'),q=$('#q');
+ box.innerHTML=['todo',...new Set(PR.map(x=>x.c))].map(k=>`<button aria-pressed="${k==='todo'}" data-f="${k}">${k==='todo'?'Todos':CAT[k]||k}</button>`).join('');
+ const pr=()=>{const s=q.value.trim().toLowerCase();rows.innerHTML=PR.filter(x=>(cf==='todo'||x.c===cf)&&(!s||(x.t+' '+x.v+' '+(x.m||'')).toLowerCase().includes(s))).map(x=>`<div class="row"><div><b>${x.t}</b><span>${x.v}${x.m?', '+x.m:''}</span></div><em>${x.p?'$ '+Number(x.p).toLocaleString('es-AR'):'Consultar precio'}</em><a class="btn o" target="_blank" rel="noopener" href="${wa('Hola, quiero consultar por: '+x.t+' ('+x.v+')')}">Consultar</a></div>`).join('')||'<p class="none">No lo vemos en la lista, pero escribinos igual y te confirmamos.</p>'};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;cf=b.dataset.f;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pr()};
+ q.oninput=pr;pr();
+}
 /* Trabajos. Para sumar uno con foto: {s:'discos',t:'Rectificación de discos',v:'Peugeot 208',img:'fotos/208.jpg'}  (s = frenos | discos | servos) */
-const T=[{s:'frenos',t:'Reparación de frenos en general'},{s:'discos',t:'Rectificación de discos'},{s:'servos',t:'Reparación de servos'},{s:'discos',t:'Rectificación de campanas'},{s:'frenos',t:'Reparación de frenos en general'},{s:'servos',t:'Reparación de servos'}];
+const T=[
+ {s:'discos',t:'Rectificación de discos',v:'',img:'/rectdiscos.jpg'},
+ {s:'frenos',t:'Rectificación de campanas',v:'',img:'/rectcampanas.jpg'},
+ {s:'frenos',t:'Reparación de frenos de mano',v:'',img:'/repfrenmano.jpg'},
+ {s:'frenos',t:'Reparación de servos',v:'',img:'/repservos.jpg'},
+ {s:'frenos',t:'Reparación de frenos en general',v:'',img:'/repfrengral.jpg'}
+];
+document.querySelectorAll('#chips button').forEach(b=>{if(b.dataset.f!=='todo'&&!T.some(x=>x.s===b.dataset.f))b.hidden=true});
 const g=$('#grid');
 function draw(f){g.innerHTML=T.filter(x=>f==='todo'||x.s===f).map(x=>`<figure class="tile${x.img?'':' ph'}">${x.img?`<img src="${x.img}" alt="${x.t}" loading="lazy">`:''}<figcaption>${x.t}<small>${x.v||(x.img?'':'Foto próximamente')}</small></figcaption></figure>`).join('')}
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)};
