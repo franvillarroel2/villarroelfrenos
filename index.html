@@ -33,8 +33,8 @@ a{color:inherit}.w{width:var(--m);margin:0 auto}
 .ov{position:fixed;inset:0;z-index:15;background:var(--sand);display:grid;place-content:center;gap:6px;opacity:0;visibility:hidden;transition:.25s}
 .ov.on{opacity:1;visibility:visible}
 .ov a{font-size:clamp(2.4rem,8vw,5rem);font-weight:800;letter-spacing:-.045em;text-decoration:none;line-height:1.05}.ov a:hover{color:var(--ac)}
-.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#6f6a63;cursor:crosshair;touch-action:pan-y}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%;display:block;-webkit-user-drag:none;user-select:none}
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#6f6a63;cursor:crosshair;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%;display:block;-webkit-user-drag:none;user-select:none;pointer-events:none;-webkit-touch-callout:none}
 #rv{-webkit-mask-image:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,58%),#000 84%,transparent 100%);mask-image:radial-gradient(circle var(--r,0px) at var(--x,50%) var(--y,58%),#000 84%,transparent 100%)}
 .hero::before,.hero::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:2}
 .hero::before{top:0;height:170px;background:linear-gradient(rgba(20,18,16,.5),transparent)}
@@ -73,6 +73,11 @@ h2{font-size:clamp(2.3rem,5.6vw,4.8rem);line-height:.96;letter-spacing:-.045em;f
 .row em{font-style:normal;font-weight:800}
 .row .btn{padding:9px 18px;font-size:.92rem}
 .none{padding:20px 0;font-weight:600}
+.row{grid-template-columns:1fr auto}.rt{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}
+.st{font-style:normal;font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--ink);color:var(--bg);white-space:nowrap}
+.st.stock{background:var(--ac);color:#fff}.st.pronto{background:none;border:1.5px dashed var(--ink);color:var(--ink)}
+.row.off{opacity:.65}
+#stk .top{margin:34px 0 8px;gap:16px}
 @media(max-width:980px){.cat{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.cat{grid-template-columns:1fr}.row{grid-template-columns:1fr auto}.row em{grid-column:1}}
 .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
@@ -125,8 +130,8 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <main>
 <div class="hero" id="hero">
- <img src="rueda.jpg" alt="Rueda delantera de un auto deportivo" fetchpriority="high">
- <img id="rv" src="disco.jpg" alt="El mismo auto sin rueda, con el disco de freno a la vista">
+ <img draggable="false" src="rueda.jpg" alt="Rueda delantera de un auto deportivo" fetchpriority="high">
+ <img draggable="false" id="rv" src="disco.jpg" alt="El mismo auto sin rueda, con el disco de freno a la vista">
  <span class="hint" id="hint"></span>
  <aside class="card"><svg><use href="#mk"/></svg>TUNUYÁN, MENDOZA<br>MÁS DE 25 AÑOS</aside>
  <h1>Frenar es lo importante.</h1>
@@ -153,17 +158,10 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section id="repuestos">
  <div class="w">
-  <h2>Repuestos en stock</h2>
-  <p class="lead2">Escribinos con la marca, el modelo y el año de tu auto y te decimos si lo tenemos.</p>
-  <div class="cat">
-   <article class="pc"><span class="tag">En stock</span><h3>Pastillas de freno delanteras</h3><p>Para algunos modelos. Consultanos por el tuyo.</p><a class="btn f" href="#consulta" data-q="Hola, quiero consultar por pastillas de freno delanteras. Mi auto es: " target="_blank" rel="noopener">Consultar por mi auto</a></article>
-   <article class="pc"><span class="tag">En stock</span><h3>Pastillas de freno traseras</h3><p>Para algunos modelos. Consultanos por el tuyo.</p><a class="btn f" href="#consulta" data-q="Hola, quiero consultar por pastillas de freno traseras. Mi auto es: " target="_blank" rel="noopener">Consultar por mi auto</a></article>
-   <article class="pc"><span class="tag">En stock</span><h3>Cables de freno de mano</h3><p>Pocas unidades. Consultá disponibilidad.</p><a class="btn f" href="#consulta" data-q="Hola, quiero consultar por un cable de freno de mano. Mi auto es: " target="_blank" rel="noopener">Consultar por mi auto</a></article>
-   <article class="pc soon"><span class="tag">Próximamente</span><h3>Campanas, discos y más pastillas</h3><p>Se suman pronto a la lista.</p><a class="btn o" href="#consulta" data-q="Hola, quiero consultar por novedades de discos, campanas y pastillas de freno." target="_blank" rel="noopener">Preguntar por novedades</a></article>
-  </div>
-  <div id="stk" hidden>
-   <div class="top" style="margin-top:56px"><h3>Lista de productos</h3><input id="q" type="search" placeholder="Buscá por marca o modelo" aria-label="Buscar por marca o modelo"></div>
-   <div class="chips" id="pchips"></div>
+  <h2>Stock de repuestos</h2>
+  <p class="lead2">Esto es lo que tenemos disponible hoy. Para consultar por tu auto, usá el botón de cada producto o el formulario de contacto.</p>
+  <div id="stk">
+   <div class="top"><div class="chips" id="pchips"></div><input id="q" type="search" placeholder="Buscá por producto, marca o modelo" aria-label="Buscar en el stock"></div>
    <div id="rows"></div>
   </div>
  </div>
@@ -231,7 +229,7 @@ hint.textContent=touch?'Tocá y arrastrá sobre la rueda':'Pasá el puntero sobr
 let x=0,y=0,tx=0,ty=0,r=0,tr=0,user=false,ini=false;const t0=performance.now();
 function geo(){const w=hero.clientWidth,h=hero.clientHeight,s=Math.max(w/2576,h/1438);return{cx:(w-2576*s)*.52+1311*s,cy:(h-1438*s)*.5+903*s,R:490*s}}
 function pos(e){const b=hero.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;tr=geo().R*.74;user=true}
-hero.addEventListener('pointermove',pos);hero.addEventListener('pointerdown',pos);
+hero.addEventListener('contextmenu',e=>e.preventDefault());hero.addEventListener('pointermove',pos);hero.addEventListener('pointerdown',pos);
 ['pointerleave','pointercancel','pointerup'].forEach(k=>hero.addEventListener(k,e=>{if(k!=='pointerup'||e.pointerType==='touch')tr=0}));
 function loop(n){
  const G=geo(),t=(n-t0)/1000;
@@ -241,16 +239,18 @@ function loop(n){
  rv.style.setProperty('--x',x.toFixed(1)+'px');rv.style.setProperty('--y',y.toFixed(1)+'px');rv.style.setProperty('--r',Math.max(0,r*(1+.03*Math.sin(t*2.6))).toFixed(1)+'px');
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-/* Repuestos: la lista se edita en productos.js */
-const PR=window.PRODUCTOS||[],CAT={delanteras:'Pastillas delanteras',traseras:'Pastillas traseras',cables:'Cables de freno de mano',campanas:'Campanas',discos:'Discos',otros:'Otros'};
-const wa=m=>'https://wa.me/5492622404244?text='+encodeURIComponent(m);
-document.querySelectorAll('[data-q]').forEach(a=>a.href=wa(a.dataset.q));
-if(PR.length){
- $('#stk').hidden=false;let cf='todo';const box=$('#pchips'),rows=$('#rows'),q=$('#q');
- box.innerHTML=['todo',...new Set(PR.map(x=>x.c))].map(k=>`<button aria-pressed="${k==='todo'}" data-f="${k}">${k==='todo'?'Todos':CAT[k]||k}</button>`).join('');
- const pr=()=>{const s=q.value.trim().toLowerCase();rows.innerHTML=PR.filter(x=>(cf==='todo'||x.c===cf)&&(!s||(x.t+' '+x.v+' '+(x.m||'')).toLowerCase().includes(s))).map(x=>`<div class="row"><div><b>${x.t}</b><span>${x.v}${x.m?', '+x.m:''}</span></div><em>${x.p?'$ '+Number(x.p).toLocaleString('es-AR'):'Consultar precio'}</em><a class="btn o" target="_blank" rel="noopener" href="${wa('Hola, quiero consultar por: '+x.t+' ('+x.v+')')}">Consultar</a></div>`).join('')||'<p class="none">No lo vemos en la lista, pero escribinos igual y te confirmamos.</p>'};
- box.onclick=e=>{const b=e.target.closest('button');if(!b)return;cf=b.dataset.f;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pr()};
- q.oninput=pr;pr();
+/* Stock: la lista se edita en productos.js */
+const PR=(window.PRODUCTOS||[]).map((x,i)=>({...x,i})),CAT={pastillas:'Pastillas',cables:'Cables de freno de mano',campanas:'Campanas',discos:'Discos',otros:'Otros'},LB={stock:'En stock',pronto:'Próximamente',agotado:'Sin stock'};
+{
+ let cf='todo';const box=$('#pchips'),rows=$('#rows'),q=$('#q');
+ if(!PR.length){rows.innerHTML='<p class="none">Pronto vamos a publicar el stock.</p>';box.hidden=q.hidden=true}
+ else{
+  box.innerHTML=['todo',...new Set(PR.map(x=>x.c))].map(k=>`<button aria-pressed="${k==='todo'}" data-f="${k}">${k==='todo'?'Todos':CAT[k]||k}</button>`).join('');
+  const pr=()=>{const s=q.value.trim().toLowerCase();rows.innerHTML=PR.filter(x=>(cf==='todo'||x.c===cf)&&(!s||(x.t+' '+(x.v||'')+' '+(x.m||'')).toLowerCase().includes(s))).map(x=>{const e=x.e||'stock';return `<div class="row${e==='stock'?'':' off'}"><div><b>${x.t}</b><span>${x.v||''}${x.m?(x.v?', ':'')+x.m:''}</span></div><div class="rt"><i class="st ${e}">${LB[e]||e}</i>${x.p?`<em>$ ${Number(x.p).toLocaleString('es-AR')}</em>`:''}${e==='stock'?`<button class="btn o" data-i="${x.i}">Consultar</button>`:''}</div></div>`}).join('')||'<p class="none">No lo vemos en la lista. Escribinos desde el formulario y te confirmamos.</p>'};
+  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;cf=b.dataset.f;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pr()};
+  rows.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const x=PR[b.dataset.i],fm=$('#f');fm.mensaje.value='Quiero consultar por: '+x.t+(x.v?' ('+x.v+')':'')+'. Mi auto es: ';$('#consulta').scrollIntoView({behavior:'smooth'});setTimeout(()=>fm.mensaje.focus({preventScroll:true}),700)};
+  q.oninput=pr;pr();
+ }
 }
 /* Trabajos. Para sumar uno con foto: {s:'discos',t:'Rectificación de discos',v:'Peugeot 208',img:'fotos/208.jpg'}  (s = frenos | discos | servos) */
 const T=[
