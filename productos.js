@@ -1,22 +1,23 @@
 /* LISTA DE STOCK
-   Editá este archivo para sumar, cambiar o quitar productos. Cada producto va entre llaves y separado por coma.
+   
 
-   Ejemplo detallado:
-   {t:'Pastillas de freno delanteras', c:'pastillas', v:'Volkswagen Gol Trend 2008-2016', m:'Marca (opcional)', p:18500, e:'stock'},
-
-   t = nombre del producto
-   c = categoría: pastillas | cables | campanas | discos | otros
-   v = detalle o autos para los que sirve (ej: 'Para algunos modelos' o 'Renault Clio 2010-2018')
-   m = marca del repuesto (opcional)
-   p = precio en pesos (opcional; si no lo ponés, no se muestra precio)
-   e = estado: 'stock' (por defecto) | 'pronto' (próximamente) | 'agotado' (sin stock)
-
-   Los productos con estado 'stock' tienen un botón "Consultar" que completa el formulario de contacto. */
+   t = producto | c = categoría (pastillas, cables, campanas, discos, otros)
+   v = autos para los que sirve | m = marca del repuesto (opcional) | p = precio (opcional)
+   e = estado: 'stock' | 'pronto' | 'agotado' */
 const PRODUCTOS=[
- {t:'Pastillas de freno delanteras', c:'pastillas', v:'Para algunos modelos', e:'stock'},
- {t:'Pastillas de freno traseras', c:'pastillas', v:'Para algunos modelos', e:'stock'},
- {t:'Cables de freno de mano', c:'cables', v:'Pocas unidades', e:'stock'},
- /* Cuando lleguen, agregá por ejemplo:
- {t:'Discos de freno', c:'discos', v:'Se suman pronto', e:'pronto'},
- {t:'Campanas de freno', c:'campanas', v:'Se suman pronto', e:'pronto'}, */
+ /* Pastillas de freno (los 5 modelos más patentados) */
+ {t:'Pastillas de freno delanteras', c:'pastillas', v:'Toyota Hilux', e:'stock'},
+ {t:'Pastillas de freno delanteras', c:'pastillas', v:'Fiat Cronos', e:'stock'},
+ {t:'Pastillas de freno delanteras', c:'pastillas', v:'Ford Ranger', e:'stock'},
+ {t:'Pastillas de freno delanteras', c:'pastillas', v:'Peugeot 208', e:'stock'},
+ {t:'Pastillas de freno delanteras', c:'pastillas', v:'Volkswagen Amarok', e:'stock'},
+
+ /* Discos de freno (los 2 primeros del ranking) */
+ {t:'Discos de freno delanteros', c:'discos', v:'Toyota Hilux', e:'stock'},
+ {t:'Discos de freno delanteros', c:'discos', v:'Fiat Cronos', e:'stock'},
+
+ /* Campanas de freno (traseras, para versiones con freno a tambor) */
+ {t:'Campanas de freno traseras', c:'campanas', v:'Fiat Cronos', e:'stock'},
+ {t:'Campanas de freno traseras', c:'campanas', v:'Peugeot 208', e:'stock'},
+ {t:'Campanas de freno traseras', c:'campanas', v:'Toyota Hilux', e:'stock'},
 ];
